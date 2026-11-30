@@ -2,6 +2,23 @@
 
 Site estático (HTML5, CSS3 e JavaScript puro) com cardápio digital, personalização de pratos, carrinho persistente e finalização de pedido pelo WhatsApp.
 
+## Publicação
+
+- Repositório: https://github.com/sandronsk1977-creator/restaurante-vitoria
+- Site: https://restaurantevitoria.projetosdisruptivos.com.br
+- Publicação: GitHub Pages, branch `main`, diretório raiz (`/`).
+- O arquivo `CNAME` na raiz registra o domínio personalizado.
+
+### DNS necessário no provedor do domínio
+
+Crie/ajuste o registro DNS do subdomínio:
+
+| Tipo | Nome | Valor |
+| --- | --- | --- |
+| CNAME | `restaurantevitoria` | `sandronsk1977-creator.github.io` |
+
+Após a propagação, marque **Enforce HTTPS** em *Settings → Pages* do repositório.
+
 ## Como executar
 
 Não há etapa de build nem dependências. Abra `index.html` no navegador ou sirva a pasta com qualquer servidor estático:
