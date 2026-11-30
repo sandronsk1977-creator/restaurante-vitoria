@@ -190,9 +190,9 @@ button:disabled { cursor: not-allowed; }
 .hero h1 {
   margin: 22px 0 20px;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(3rem, 5.6vw, 5.4rem);
+  font-size: clamp(2.7rem, 5vw, 4.8rem);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 .hero h1 em { color: var(--gold-light); font-style: italic; }
@@ -610,7 +610,7 @@ button:disabled { cursor: not-allowed; }
   .brand__text strong { font-size: 0.72rem; }
   .brand__text small { font-size: 0.5rem; }
   .hero { padding: 46px 0 76px; }
-  .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.7rem); }
+  .hero h1 { font-size: clamp(2rem, 9.5vw, 3rem); }
   .hero__lead { font-size: 0.94rem; }
   .hero__actions { flex-direction: column; }
   .hero__actions .btn { width: 100%; }
