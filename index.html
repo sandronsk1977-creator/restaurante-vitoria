@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10100E">
+  <meta name="description" content="Cardápio digital do Restaurante Vitória. Monte seu prato, escolha seus adicionais e finalize o pedido pelo WhatsApp em poucos passos.">
+  <title>Restaurante Vitória — Cardápio Digital e Pedidos Online</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Restaurante Vitória — Sabor que acolhe, qualidade que fica!">
+  <meta property="og:description" content="Confira o cardápio, monte seu pedido e receba pelo WhatsApp. Pratos executivos, porções e adicionais.">
+  <meta property="og:image" content="assets/images/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+
+  <script defer src="assets/js/products.js"></script>
+  <script defer src="assets/js/cart.js"></script>
+  <script defer src="assets/js/checkout.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#cardapio">Pular para o cardápio</a>
+
+  <!-- Ícones Lucide (SVG inline, sem dependência externa) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="20" cy="20" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.08-.29-.15-1.25-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.19.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.25-.57-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.28.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.72.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.19-.57-.34m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2h12l2 20H4L6 2Z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 17l.7 1.8L21.5 19l-1.8.7L19 21.5l-.7-1.8L16.5 19l1.8-.2L19 17Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="topbar" id="topo">
+    <div class="container topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Restaurante Vitória — início">
+        <img src="assets/images/logo.png" alt="Logotipo do Restaurante Vitória" width="56" height="56">
+        <span class="brand__text"><strong>RESTAURANTE VITÓRIA</strong><small>SABOR QUE ACOLHE</small></span>
+      </a>
+
+      <nav class="topbar__nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--outline btn--sm topbar__cta" data-whatsapp href="https://wa.me/5562981668576" target="_blank" rel="noopener noreferrer">
+          <svg class="icon"><use href="#i-whatsapp"></use></svg> PEDIR AGORA
+        </a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow reveal"><span data-config="city">Goiânia - GO</span> &nbsp;•&nbsp; Retirada ou entrega</p>
+          <h1 id="hero-title" class="reveal" style="--delay:80ms">Sabor que <em>acolhe</em>,<br>qualidade que fica!</h1>
+          <p class="hero__lead reveal" style="--delay:160ms">Pratos preparados na hora, com ingredientes selecionados e aquele cuidado que você sente em cada garfada. Monte seu pedido em poucos toques.</p>
+          <div class="hero__actions reveal" style="--delay:240ms">
+            <button class="btn btn--gold btn--lg" type="button" data-hero-order>
+              FAZER MEU PEDIDO <svg class="icon"><use href="#i-arrow"></use></svg>
+            </button>
+            <a class="btn btn--outline btn--lg" href="#cardapio">
+              VER CARDÁPIO <svg class="icon"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+          <ul class="hero__features reveal" style="--delay:320ms">
+            <li><svg class="icon"><use href="#i-sparkles"></use></svg> Feito na hora</li>
+            <li><svg class="icon"><use href="#i-bag"></use></svg> Retirada ou entrega</li>
+            <li><svg class="icon"><use href="#i-whatsapp"></use></svg> Pedido pelo WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay:180ms">
+          <div class="hero__image-wrap">
+            <img src="assets/images/hero.webp" alt="Prato executivo com carne, arroz e salada do Restaurante Vitória" width="1500" height="1100" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero__stamp">
+            <span>ESPECIAL DA CASA</span>
+            <strong>Sabor de verdade</strong>
+          </div>
+          <div class="hero__corner" aria-hidden="true"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#cardapio" aria-label="Rolar até o cardápio"><svg class="icon"><use href="#i-arrow-down"></use></svg></a>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="highlights" aria-label="Diferenciais do Restaurante Vitória">
+      <div class="container highlights__grid">
+        <article class="highlight reveal">
+          <span class="highlight__icon"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <div><h3>Cardápio digital</h3><p>Todos os pratos, fotos e preços em um só lugar.</p></div>
+        </article>
+        <article class="highlight reveal" style="--delay:80ms">
+          <span class="highlight__icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          <div><h3>Personalize do seu jeito</h3><p>Escolha a proteína, adicionais e observações.</p></div>
+        </article>
+        <article class="highlight reveal" style="--delay:160ms">
+          <span class="highlight__icon"><svg class="icon"><use href="#i-whatsapp"></use></svg></span>
+          <div><h3>Pedido em minutos</h3><p>Finalize e envie tudo pronto pelo WhatsApp.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker">CARDÁPIO DIGITAL</span>
+          <h2 id="menu-title">Escolha seu próximo favorito</h2>
+          <p>Selecione um prato para personalizar, adicionar complementos e montar seu pedido.</p>
+        </header>
+
+        <nav class="category-nav reveal" aria-label="Filtrar por categoria">
+          <button type="button" class="is-active" data-category="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-category="executivos" aria-pressed="false">Executivos</button>
+          <button type="button" data-category="porcoes" aria-pressed="false">Porções</button>
+          <button type="button" data-category="adicionais" aria-pressed="false">Adicionais</button>
+        </nav>
+
+        <div class="menu-meta reveal"><span id="menu-count">14 opções disponíveis</span><span>Valores em reais</span></div>
+        <div class="products-grid" id="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SOBRE / VERSÍCULO -->
+    <section class="about" id="sobre" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__visual reveal">
+          <img src="assets/images/tropeiro.webp" alt="Prato de feijão tropeiro servido no Restaurante Vitória" loading="lazy" width="900" height="700">
+          <span class="about__seal">RV</span>
+        </div>
+        <div class="about__content reveal" style="--delay:100ms">
+          <span class="section-kicker">NOSSA ESSÊNCIA</span>
+          <h2 id="about-title">Comida boa tem gosto de cuidado.</h2>
+          <p>No Restaurante Vitória, cada prato é preparado com atenção aos detalhes: do ponto da carne ao tempero do feijão. É a simplicidade de sempre, com a qualidade que você merece.</p>
+          <blockquote class="verse">
+            <p data-config="verse-text"></p>
+            <cite data-config="verse-reference"></cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contato" aria-labelledby="cta-title">
+      <div class="container cta__inner reveal">
+        <div>
+          <span class="section-kicker">PEÇA AGORA</span>
+          <h2 id="cta-title">Com fome? A gente resolve.</h2>
+          <p>Escolha seus pratos favoritos e envie o pedido pelo WhatsApp. Simples assim.</p>
+        </div>
+        <div class="cta__actions">
+          <button class="btn btn--gold btn--lg" type="button" data-hero-order>FAZER MEU PEDIDO <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          <a class="btn btn--whatsapp btn--lg" data-whatsapp href="https://wa.me/5562981668576" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"></use></svg> <span data-config="phone">(62) 98166-8576</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/images/logo.png" alt="Logotipo do Restaurante Vitória" width="72" height="72" loading="lazy">
+        <h2>RESTAURANTE VITÓRIA</h2>
+        <p>"Sabor que acolhe, qualidade que fica!"</p>
+      </div>
+      <div class="footer__col">
+        <h3>Contato</h3>
+        <p><svg class="icon"><use href="#i-whatsapp"></use></svg> <a data-whatsapp href="https://wa.me/5562981668576" target="_blank" rel="noopener noreferrer"><span data-config="phone">(62) 98166-8576</span></a></p>
+        <p><svg class="icon"><use href="#i-pin"></use></svg> <span data-config="address">Av. Exemplo, 123 — Centro, Goiânia/GO</span></p>
+        <p><svg class="icon"><use href="#i-clock"></use></svg> <span data-config="hours">Todos os dias, das 11h às 22h</span></p>
+        <a class="btn btn--outline btn--sm footer__wa" data-whatsapp href="https://wa.me/5562981668576" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"></use></svg> INICIAR CONVERSA</a>
+      </div>
+      <div class="footer__col footer__verse">
+        <h3>Colossenses 3:23-24</h3>
+        <p data-config="verse-text"></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> Restaurante Vitória. Todos os direitos reservados.</p>
+      <p>Fotografias: Unsplash &nbsp;•&nbsp; Endereço e horário configuráveis em <code>products.js</code></p>
+    </div>
+  </footer>
+
+  <!-- BOTÕES FLUTUANTES -->
+  <button class="cart-fab is-empty" id="cart-fab" type="button" aria-label="Abrir carrinho de compras">
+    <svg class="icon"><use href="#i-cart"></use></svg>
+    <span id="cart-fab-label">CARRINHO • 0 ITENS • R$ 0,00</span>
+  </button>
+
+  <a class="wa-fab" data-whatsapp href="https://wa.me/5562981668576" target="_blank" rel="noopener noreferrer" aria-label="Falar com o Restaurante Vitória pelo WhatsApp">
+    <svg class="icon"><use href="#i-whatsapp"></use></svg>
+  </a>
+
+  <!-- CARRINHO -->
+  <div class="backdrop" id="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-title">
+    <header class="cart-drawer__header">
+      <div><span class="section-kicker">SEU PEDIDO</span><h2 id="cart-title">Carrinho <span id="cart-count">0 itens</span></h2></div>
+      <button class="icon-btn" type="button" data-action="close" aria-label="Fechar carrinho"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </header>
+    <div class="cart-drawer__body" id="cart-items"></div>
+    <footer class="cart-drawer__footer">
+      <div class="cart-drawer__total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+      <p>Taxas de entrega combinadas com o restaurante.</p>
+      <button class="btn btn--gold btn--block" type="button" id="checkout-start" disabled>FINALIZAR PEDIDO <svg class="icon"><use href="#i-arrow"></use></svg></button>
+    </footer>
+  </aside>
+
+  <!-- MODAL DE PERSONALIZAÇÃO -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel" id="modal-panel"></div>
+  </div>
+
+  <!-- FINALIZAÇÃO -->
+  <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="checkout-title">
+    <div class="checkout__panel"></div>
+  </div>
+
+  <div class="toast-container" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Restaurante Vitória",
+    "slogan": "Sabor que acolhe, qualidade que fica!",
+    "telephone": "+5562981668576",
+    "servesCuisine": "Brasileira",
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" }
+  }
+  </script>
+</body>
+</html>
