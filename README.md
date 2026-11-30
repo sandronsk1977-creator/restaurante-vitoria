@@ -1,89 +1,168 @@
-# Restaurante Vitória — Cardápio Digital e Pedidos Online
+# Restaurante Vitória — Cardápio Digital
 
-Site estático (HTML5, CSS3 e JavaScript puro) com cardápio digital, personalização de pratos, carrinho persistente e finalização de pedido pelo WhatsApp.
+Site estático do Restaurante Vitória com cardápio digital, personalização de pratos, carrinho persistente e finalização de pedido pelo WhatsApp.
 
-## Publicação
+## Objetivo
 
-- Repositório: https://github.com/sandronsk1977-creator/restaurante-vitoria
-- Site: https://restaurantevitoria.projetosdisruptivos.com.br
-- Publicação: GitHub Pages, branch `main`, diretório raiz (`/`).
-- O arquivo `CNAME` na raiz registra o domínio personalizado.
+Oferecer um cardápio digital claro e responsivo para que o cliente possa consultar produtos, filtrar categorias, personalizar itens, montar o carrinho e enviar o pedido pelo WhatsApp. A confirmação do pedido é feita pelo restaurante na conversa do WhatsApp; o site não declara confirmação automática.
 
-### DNS necessário no provedor do domínio
+## Tecnologias utilizadas
 
-Crie/ajuste o registro DNS do subdomínio:
+- **HTML5** — estrutura semântica, metadados e SEO/Open Graph.
+- **CSS3** — layout responsivo, tema visual, animações e acessibilidade.
+- **JavaScript puro** — renderização do cardápio, filtros, modal de personalização, carrinho, checkout e montagem da mensagem do WhatsApp.
+- **PWA** — `manifest.webmanifest` e `sw.js` para instalação e cache básico offline.
+- **GitHub Pages** — hospedagem estática do projeto.
 
-| Tipo | Nome | Valor |
-| --- | --- | --- |
-| CNAME | `restaurantevitoria` | `sandronsk1977-creator.github.io` |
+## Estrutura de diretórios
 
-Após a propagação, marque **Enforce HTTPS** em *Settings → Pages* do repositório.
+Estrutura principal identificada no projeto (outros arquivos/diretórios necessários podem existir e devem ser preservados):
 
-## Como executar
+```text
+restaurante-vitoria/
+├── .github/                  # configurações do repositório (se aplicável)
+├── assets/
+│   ├── css/
+│   │   └── style.css         # estilos globais
+│   ├── icons/
+│   │   ├── apple-touch-icon.png
+│   │   └── favicon.png
+│   ├── images/
+│   │   ├── logo.png
+│   │   ├── hero.webp
+│   │   ├── adicionais/       # imagens de adicionais (quando organizadas)
+│   │   ├── executivos/       # imagens de pratos executivos (quando organizadas)
+│   │   └── porcoes/          # imagens de porções (quando organizadas)
+│   └── js/
+│       ├── products.js       # cadastro centralizado de produtos e CONFIG
+│       ├── cart.js           # estado do carrinho e LocalStorage
+│       ├── checkout.js       # formulário, revisão e mensagem WhatsApp
+│       └── main.js           # renderização, filtros, modal e UI
+├── CNAME                     # domínio personalizado do GitHub Pages
+├── favicon.png
+├── index.html
+├── manifest.webmanifest
+├── README.md
+└── sw.js
+```
 
-Não há etapa de build nem dependências. Abra `index.html` no navegador ou sirva a pasta com qualquer servidor estático:
+## Organização das imagens dos produtos
+
+- As imagens do site ficam em `assets/images/`.
+- `logo.png` e `hero.webp` permanecem na raiz de `assets/images/`.
+- As imagens de produtos podem ser organizadas por categoria em `executivos/`, `adicionais/` e `porcoes/`.
+- Use nomes padronizados: minúsculas, sem espaços e sem acentos.
+- Cada produto deve apontar para o caminho exato da imagem cadastrado em `assets/js/products.js`.
+- Evite duplicação desnecessária. Ao mover/renomear arquivos, atualize todas as referências no código.
+- Não publique imagem incorreta de produto. Se a foto correta não estiver disponível, mantenha o item pendente de substituição até validação visual.
+
+**Observação sobre imagens recortadas de referência:** existem recortes feitos a partir de uma imagem de referência do cardápio. Eles preservam o prato correspondente, mas a resolução pode ser limitada pela origem. Para qualidade final profissional, recomenda-se substituir por fotografias originais dos pratos, mantendo nomes/caminhos ou atualizando as referências em `products.js`.
+
+## Como cadastrar e atualizar produtos
+
+Os produtos são cadastrados no array `PRODUCTS`, em `assets/js/products.js`. Campos usados/esperados:
+
+- `id`: identificador único.
+- `name`: nome do produto.
+- `category`: categoria (`executivos`, `porcoes`, `adicionais`).
+- `price`: preço numérico.
+- `image`: caminho da imagem.
+- `alt`: texto alternativo.
+- `description`: descrição.
+- `available`: disponibilidade (recomendado).
+- `options`: opções obrigatórias quando aplicável (ex.: Carne/Frango).
+
+Exemplo:
+
+```js
+{
+  id: "file-frango",
+  name: "Filé de Frango",
+  category: "executivos",
+  price: 18.0,
+  image: "assets/images/file-frango.webp",
+  alt: "Prato executivo com filé de frango grelhado, arroz e salada",
+  description: "Filé de frango grelhado, arroz, feijão, batata frita e salada.",
+  available: true
+}
+```
+
+> Ajuste o caminho da imagem conforme a organização real da pasta `assets/images/`.
+
+## Como alterar preços
+
+Altere o campo `price` do produto correspondente em `assets/js/products.js`. Use apenas valores aprovados comercialmente. Os totais do carrinho e a mensagem enviada ao WhatsApp são calculados a partir desses valores.
+
+## Funcionamento do carrinho de compras
+
+- O cliente adiciona itens pelo cardápio/modal.
+- Pode ajustar quantidades, remover itens e incluir adicionais/observações quando disponíveis.
+- O carrinho é persistido no navegador via `localStorage` (chave `restaurante-vitoria-cart-v1`).
+- O total é recalculado automaticamente.
+
+## Integração com WhatsApp
+
+A configuração do WhatsApp fica centralizada no objeto `CONFIG` em `assets/js/products.js`:
+
+- `whatsappNumber`
+- `whatsappDisplay`
+- `whatsappUrl`
+
+O checkout monta a mensagem com os dados do pedido (cliente, itens, quantidades, adicionais, observações, tipo de pedido, endereço, pagamento, troco quando aplicável e total) e abre o WhatsApp com a mensagem formatada. A confirmação final ocorre no atendimento pelo WhatsApp.
+
+## Como executar o projeto localmente
+
+Não há build nem dependências obrigatórias. Para testar localmente, use um servidor estático:
 
 ```bash
 # Python
 python -m http.server 8000
-
-# Node (npx)
-npx serve .
 ```
 
-Acesse `http://localhost:8000`.
+Depois, acesse `http://localhost:8000`.
 
-## Personalização rápida
+Também é possível abrir `index.html` diretamente, mas o servidor local é recomendado para testar comportamento próximo ao publicado.
 
-| O que alterar | Onde editar |
-| --- | --- |
-| Nomes, preços, descrições e fotos dos produtos | `assets/js/products.js` (array `PRODUCTS`) |
-| Categorias exibidas na navegação | `assets/js/products.js` (array `CATEGORIES`) |
-| WhatsApp, cidade, endereço e horário | `assets/js/products.js` (objeto `CONFIG`) |
-| Cores, tipografia e layout | `assets/css/style.css` (variáveis no `:root`) |
-| Textos institucionais e SEO | `index.html` |
+## Como publicar e atualizar pelo GitHub
 
-> O endereço e o horário exibidos no rodapé são preenchidos automaticamente a partir de `CONFIG`.
+1. Verifique o estado e o remoto:
+   ```bash
+   git status
+   git branch
+   git remote -v
+   ```
+2. Adicione apenas arquivos necessários:
+   ```bash
+   git add <arquivos>
+   ```
+3. Crie commit descritivo:
+   ```bash
+   git commit -m "docs: atualiza e consolida documentação do projeto"
+   ```
+4. Envie para a branch correta (após validar segurança):
+   ```bash
+   git push origin main
+   ```
 
-## Estrutura
+**Cuidados obrigatórios:** não usar `git push --force`, não usar `git reset --hard` e não descartar alterações locais. Se houver alterações remotas pendentes, conflito ou risco de perda de dados, interromper e revisar antes do push.
 
-```
-Restaurante Vitoria/
-├── index.html
-├── favicon.png
-├── manifest.webmanifest
-├── sw.js
-├── README.md
-└── assets/
-    ├── css/style.css
-    ├── js/
-    │   ├── products.js   # cadastro centralizado
-    │   ├── cart.js       # estado, LocalStorage e painel do carrinho
-    │   ├── checkout.js   # formulário, revisão e mensagem do WhatsApp
-    │   └── main.js       # renderização, filtros, modal e animações
-    ├── icons/
-    └── images/           # fotos em WebP + logo em PNG
-```
+## Configuração do domínio personalizado
 
-## Fluxo do pedido
+- O projeto possui arquivo `CNAME` na raiz para domínio personalizado.
+- Publicação configurada para GitHub Pages na branch `main`, diretório raiz (`/`).
+- DNS: criar/ajustar registro `CNAME` do subdomínio para `sandronsk1977-creator.github.io`.
+- Após propagação, ativar **Enforce HTTPS** em *Settings → Pages* no GitHub.
 
-1. O cliente filtra o cardápio e seleciona um prato.
-2. No modal, escolhe quantidade, opções obrigatórias (quando houver), adicionais e observações.
-3. O item entra no carrinho, que fica salvo no `localStorage` (`restaurante-vitoria-cart-v1`).
-4. No checkout, informa nome, retirada/entrega, endereço, pagamento (com troco quando aplicável) e observações.
-5. A revisão mostra todos os itens e o total calculado.
-6. O botão **Enviar pedido pelo WhatsApp** abre `https://wa.me/5562981668576` (equivalente a **+55 (62) 98166-8576**) com a mensagem já formatada.
+## Service Worker e PWA
 
-> Todos os botões de WhatsApp e o envio dos pedidos usam o número definido em `CONFIG.whatsappUrl` em `assets/js/products.js`. Para trocar o destinatário, altere apenas esse arquivo.
+- `manifest.webmanifest`: define nome, ícones, cores e comportamento de instalação.
+- `sw.js`: realiza cache básico de arquivos estáticos para suporte offline simples.
+- Ao alterar arquivos cacheados (CSS, JS, imagens principais), atualizar a versão do cache em `sw.js` para evitar conteúdo antigo no navegador.
 
-**Importante:** o site não afirma que o pedido foi confirmado. A confirmação é feita pelo restaurante na conversa do WhatsApp.
+## Orientações para manutenção futura
 
-## Fotos
-
-As fotografias gastronômicas foram obtidas no [Unsplash](https://unsplash.com/), convertidas e otimizadas localmente em WebP. Créditos aos fotografadores disponíveis nas páginas originais das imagens. Para usar fotos reais do restaurante, basta substituir os arquivos em `assets/images/` mantendo os mesmos nomes (ou atualizar os caminhos em `products.js`).
-
-## PWA e acessibilidade
-
-- `manifest.webmanifest` + `sw.js` permitem instalação e cache básico offline.
-- Navegação por teclado, `aria-*`, foco visível, textos alternativos e respeito a `prefers-reduced-motion`.
-- Imagens com `loading="lazy"` (exceto a foto principal) e dimensões declaradas para reduzir mudanças de layout.
+- Centralize alterações de produtos, preços e WhatsApp em `assets/js/products.js`.
+- Valide visualmente cada imagem antes de associá-la a um produto.
+- Após mudanças, teste: carregamento de imagens, filtros, modal, carrinho, checkout, mensagem WhatsApp e responsividade.
+- Preserve funcionalidades existentes e o histórico Git.
+- Documente mudanças relevantes e use commits descritivos.
