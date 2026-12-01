@@ -500,17 +500,54 @@
 
     const navToggle = document.getElementById("nav-toggle");
     const nav = document.getElementById("site-nav");
+    const navIcon = navToggle ? navToggle.querySelector("use") : null;
+    const setNavOpen = (open) => {
+      if (!navToggle || !nav) return;
+      nav.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      if (navIcon) navIcon.setAttribute("href", open ? "#i-x" : "#i-menu");
+    };
     if (navToggle && nav) {
-      navToggle.addEventListener("click", () => {
-        const open = nav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", String(open));
-      });
+      navToggle.addEventListener("click", () => setNavOpen(!nav.classList.contains("is-open")));
       nav.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-          nav.classList.remove("is-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        }
+        if (event.target.closest("a")) setNavOpen(false);
       });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860) setNavOpen(false);
+      });
+    }
+
+    const navLinks = nav ? [...nav.querySelectorAll('a[href^="#"]')] : [];
+    const navSections = navLinks
+      .map((link) => ({ link, section: document.getElementById(link.getAttribute("href").slice(1)) }))
+      .filter((item) => item.section);
+    if (navSections.length) {
+      let navTicking = false;
+      const updateActiveLink = () => {
+        navTicking = false;
+        const offset = (document.querySelector(".topbar")?.offsetHeight || 78) + 40;
+        let active = navSections[0];
+        navSections.forEach((item) => {
+          if (item.section.getBoundingClientRect().top <= offset) active = item;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          active = navSections[navSections.length - 1];
+        }
+        navSections.forEach((item) => {
+          const on = item === active;
+          item.link.classList.toggle("is-active", on);
+          if (on) item.link.setAttribute("aria-current", "true");
+          else item.link.removeAttribute("aria-current");
+        });
+      };
+      window.addEventListener("scroll", () => {
+        if (navTicking) return;
+        navTicking = true;
+        window.requestAnimationFrame(updateActiveLink);
+      }, { passive: true });
+      window.addEventListener("resize", updateActiveLink);
+      updateActiveLink();
     }
 
     document.querySelectorAll("[data-whatsapp]").forEach((el) => {
