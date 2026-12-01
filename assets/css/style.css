@@ -211,8 +211,8 @@ button:disabled { cursor: not-allowed; }
 }
 .hero__image-wrap {
   position: relative;
-  /* Proporção horizontal para exibir o banner inteiro */
-  aspect-ratio: 16 / 9;
+  /* Um pouco mais alto, mantendo a imagem inteira e sem distorção */
+  aspect-ratio: 3 / 2;
   width: 100%;
   overflow: hidden;
   border-radius: 30px;
