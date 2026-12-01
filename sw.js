@@ -5,7 +5,7 @@ const CORE = [
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.png",
-  "./assets/css/style.css?v=4",
+  "./assets/css/style.css?v=5",
   "./assets/js/products.js?v=3",
   "./assets/js/cart.js?v=3",
   "./assets/js/checkout.js?v=3",

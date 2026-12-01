@@ -186,9 +186,19 @@ button:disabled { cursor: not-allowed; }
   background-size: 56px 56px;
   mask-image: linear-gradient(to bottom, #000, transparent);
 }
-.hero__grid { display: grid; grid-template-columns: 0.98fr 1.02fr; align-items: center; gap: 66px; }
-.hero__visual { order: 1; }
-.hero__content { order: 2; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "visual content";
+  align-items: center;
+  column-gap: 66px;
+  row-gap: 22px;
+}
+.hero__eyebrow { grid-area: eyebrow; justify-self: start; margin: 0; }
+.hero__visual { grid-area: visual; }
+.hero__content { grid-area: content; }
 .hero h1 {
   margin: 22px 0 20px;
   font-family: "Playfair Display", Georgia, serif;
@@ -658,9 +668,9 @@ button:disabled { cursor: not-allowed; }
   .nav-toggle { display: inline-grid; }
   .topbar__cta { display: none; }
   .hero { padding: 56px 0 88px; }
-  .hero__grid { grid-template-columns: 1fr; gap: 46px; }
-  .hero__content, .hero__visual { order: 0; }
+  .hero__grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "content" "visual"; row-gap: 22px; }
   .hero__content { text-align: center; }
+  .hero__visual { margin-top: 24px; }
   .hero__lead { margin-inline: auto; }
   .hero__actions, .hero__features { justify-content: center; }
   .hero__visual { width: min(520px, 100%); margin-inline: auto; }
