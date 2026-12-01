@@ -27,12 +27,10 @@ restaurante-vitoria/
 │   ├── icons/
 │   │   ├── apple-touch-icon.png
 │   │   └── favicon.png
-│   ├── images/
+│   ├── images/               # todas as fotos ficam diretamente nesta pasta (sem subpastas)
 │   │   ├── logo.png
 │   │   ├── hero.webp
-│   │   ├── adicionais/       # imagens de adicionais (quando organizadas)
-│   │   ├── executivos/       # imagens de pratos executivos (quando organizadas)
-│   │   └── porcoes/          # imagens de porções (quando organizadas)
+│   │   └── *.webp            # fotos dos produtos (executivos, porções e adicionais)
 │   └── js/
 │       ├── products.js       # cadastro centralizado de produtos e CONFIG
 │       ├── cart.js           # estado do carrinho e LocalStorage
@@ -48,15 +46,15 @@ restaurante-vitoria/
 
 ## Organização das imagens dos produtos
 
-- As imagens do site ficam em `assets/images/`.
-- `logo.png` e `hero.webp` permanecem na raiz de `assets/images/`.
-- As imagens de produtos podem ser organizadas por categoria em `executivos/`, `adicionais/` e `porcoes/`.
+- **Todas as fotografias ficam diretamente em `assets/images/`**, sem subpastas por categoria.
+- `logo.png` e `hero.webp` também ficam em `assets/images/`.
+- As categorias (`executivos`, `porcoes`, `adicionais`) existem apenas na lógica do cadastro (`products.js`), não em pastas.
 - Use nomes padronizados: minúsculas, sem espaços e sem acentos.
-- Cada produto deve apontar para o caminho exato da imagem cadastrado em `assets/js/products.js`.
+- Cada produto deve apontar para o caminho exato da imagem, no formato `assets/images/nome-do-arquivo.webp`.
 - Evite duplicação desnecessária. Ao mover/renomear arquivos, atualize todas as referências no código.
 - Não publique imagem incorreta de produto. Se a foto correta não estiver disponível, mantenha o item pendente de substituição até validação visual.
 
-**Observação sobre imagens recortadas de referência:** existem recortes feitos a partir de uma imagem de referência do cardápio. Eles preservam o prato correspondente, mas a resolução pode ser limitada pela origem. Para qualidade final profissional, recomenda-se substituir por fotografias originais dos pratos, mantendo nomes/caminhos ou atualizando as referências em `products.js`.
+**Observação:** as fotografias atuais foram adicionadas manualmente. Para substituir uma foto, troque o arquivo em `assets/images/` mantendo o mesmo nome ou atualize o campo `image` do produto em `products.js`.
 
 ## Como cadastrar e atualizar produtos
 
@@ -87,7 +85,7 @@ Exemplo:
 }
 ```
 
-> Ajuste o caminho da imagem conforme a organização real da pasta `assets/images/`.
+> O caminho da imagem deve apontar sempre direto para `assets/images/`, sem subpastas.
 
 ## Como alterar preços
 

@@ -147,7 +147,7 @@
         .map(
           (item) => `
           <article class="cart-item" data-key="${escapeHtml(item.key)}">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || item.name)}" loading="lazy">
+            <img src="${escapeHtml(item.image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20indispon%C3%ADvel%3C/text%3E%3C/svg%3E')}" alt="${escapeHtml(item.alt || item.name)}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20indispon%C3%ADvel%3C/text%3E%3C/svg%3E'">
             <div class="cart-item__info">
               <div class="cart-item__top">
                 <h3>${escapeHtml(item.name)}</h3>

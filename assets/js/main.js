@@ -64,9 +64,9 @@
     return `
       <article class="product-card reveal" style="--delay:${Math.min(index * 55, 440)}ms" data-id="${product.id}">
         <button class="product-card__media" type="button" data-action="open" aria-label="Personalizar ${escapeHtml(product.name)}">
-          <img src="${product.image}" alt="${escapeHtml(product.alt)}" loading="lazy" decoding="async" width="900" height="700">
+          <img src="${product.image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20pendente%3C/text%3E%3C/svg%3E'}" alt="${escapeHtml(product.alt)}" loading="lazy" decoding="async" width="900" height="700" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20indispon%C3%ADvel%3C/text%3E%3C/svg%3E'">
           <span class="product-card__tag">${categoryLabel(product.category)}</span>
-          ${product.options ? '<span class="product-card__flag">Personalizável</span>' : ""}
+          ${product.imagePending ? '<span class="product-card__flag">Foto pendente</span>' : (product.options ? '<span class="product-card__flag">Personalizável</span>' : "")}
         </button>
         <div class="product-card__body">
           <h3><button type="button" data-action="open">${escapeHtml(product.name)}</button></h3>
@@ -217,7 +217,7 @@
 
     panel.innerHTML = `
       <div class="modal__media">
-        <img src="${product.image}" alt="${escapeHtml(product.alt)}">
+        <img src="${product.image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20pendente%3C/text%3E%3C/svg%3E'}" alt="${escapeHtml(product.alt)}" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 700%22%3E%3Crect fill=%22%231c1c19%22 width=%22900%22 height=%22700%22/%3E%3Ctext x=%22450%22 y=%22360%22 text-anchor=%22middle%22 fill=%22%23d6a52a%22 font-family=%22Arial%22 font-size=%2232%22%3EFoto%20indispon%C3%ADvel%3C/text%3E%3C/svg%3E'">
         <span class="modal__badge">${categoryLabel(product.category)}</span>
       </div>
       <div class="modal__content">
