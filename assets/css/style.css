@@ -191,7 +191,8 @@ button:disabled { cursor: not-allowed; }
   grid-template-columns: 0.98fr 1.02fr;
   grid-template-areas:
     "eyebrow eyebrow"
-    "visual content";
+    "visual content"
+    "actions content";
   align-items: center;
   column-gap: 66px;
   row-gap: 22px;
@@ -209,7 +210,7 @@ button:disabled { cursor: not-allowed; }
 }
 .hero h1 em { color: var(--gold-light); font-style: italic; }
 .hero__lead { max-width: 550px; color: var(--muted); font-size: 1.04rem; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
 .hero__features { display: flex; flex-wrap: wrap; gap: 20px; margin: 32px 0 0; padding: 0; list-style: none; }
 .hero__features li { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 .hero__features .icon { width: 16px; height: 16px; color: var(--gold); }
@@ -668,7 +669,7 @@ button:disabled { cursor: not-allowed; }
   .nav-toggle { display: inline-grid; }
   .topbar__cta { display: none; }
   .hero { padding: 56px 0 88px; }
-  .hero__grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "content" "visual"; row-gap: 22px; }
+  .hero__grid { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "content" "actions" "visual"; row-gap: 22px; }
   .hero__content { text-align: center; }
   .hero__visual { margin-top: 24px; }
   .hero__lead { margin-inline: auto; }
