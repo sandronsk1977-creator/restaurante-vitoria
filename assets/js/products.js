@@ -14,7 +14,7 @@
     whatsappUrl: "https://wa.me/5562981668576",
     // Configuráveis em um único lugar:
     city: "Goiânia - GO",
-    address: "Av. das Palmeiras - St. Pontakayana, Trindade GO",
+    address: "R. Orquídea, 175 - St. Dona Iris, Trindade - GO, 75380-000",
     hours: "Todos os dias, das 09h às 15h",
     verse: {
       reference: "Colossenses 3:23-24",

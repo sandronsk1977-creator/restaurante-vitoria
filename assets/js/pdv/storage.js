@@ -15,7 +15,7 @@
     autoPrintOnConfirm: false,
     storeName: "Restaurante Vitória",
     storePhone: "+55 (62) 98166-8576",
-    storeAddress: "Av. das Palmeiras - St. Pontakayana, Trindade GO",
+    storeAddress: "R. Orquídea, 175 - St. Dona Iris, Trindade - GO, 75380-000",
   };
 
   function uid(prefix) {
