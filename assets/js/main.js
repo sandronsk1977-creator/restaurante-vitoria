@@ -523,9 +523,8 @@
       .map((link) => ({ link, section: document.getElementById(link.getAttribute("href").slice(1)) }))
       .filter((item) => item.section);
     if (navSections.length) {
-      let navTicking = false;
+      let navTimer = null;
       const updateActiveLink = () => {
-        navTicking = false;
         const offset = (document.querySelector(".topbar")?.offsetHeight || 78) + 40;
         let active = navSections[0];
         navSections.forEach((item) => {
@@ -542,9 +541,11 @@
         });
       };
       window.addEventListener("scroll", () => {
-        if (navTicking) return;
-        navTicking = true;
-        window.requestAnimationFrame(updateActiveLink);
+        if (navTimer) return;
+        navTimer = window.setTimeout(() => {
+          navTimer = null;
+          updateActiveLink();
+        }, 80);
       }, { passive: true });
       window.addEventListener("resize", updateActiveLink);
       updateActiveLink();

@@ -1,5 +1,5 @@
 /* Service worker simples: cache dos arquivos estáticos para navegação offline. */
-const CACHE = "rv-vitoria-v6";
+const CACHE = "rv-vitoria-v7";
 const CORE = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const CORE = [
   "./assets/js/products.js?v=4",
   "./assets/js/cart.js?v=4",
   "./assets/js/checkout.js?v=4",
-  "./assets/js/main.js?v=4",
+  "./assets/js/main.js?v=5",
   "./assets/images/logo.png",
   "./assets/images/hero.webp"
 ];
