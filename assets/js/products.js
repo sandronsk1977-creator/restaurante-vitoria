@@ -14,8 +14,8 @@
     whatsappUrl: "https://wa.me/5562981668576",
     // Configuráveis em um único lugar:
     city: "Goiânia - GO",
-    address: "Av. Exemplo, 123 — Centro, Goiânia/GO",
-    hours: "Todos os dias, das 11h às 22h",
+    address: "Av. das Palmeiras - St. Pontakayana, Trindade GO",
+    hours: "Todos os dias, das 09h às 15h",
     verse: {
       reference: "Colossenses 3:23-24",
       text:
