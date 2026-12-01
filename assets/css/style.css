@@ -211,13 +211,22 @@ button:disabled { cursor: not-allowed; }
 }
 .hero__image-wrap {
   position: relative;
-  aspect-ratio: 1 / 1.04;
+  /* Proporção horizontal para exibir o banner inteiro */
+  aspect-ratio: 16 / 9;
+  width: 100%;
   overflow: hidden;
   border-radius: 30px;
   border: 1px solid rgba(214, 165, 42, 0.32);
   box-shadow: var(--shadow);
+  background: #0b0b09;
 }
-.hero__image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.hero__image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
 .hero__image-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(9, 9, 8, 0.62)); }
 .hero__stamp {
   position: absolute; left: -22px; bottom: 34px; z-index: 2;
