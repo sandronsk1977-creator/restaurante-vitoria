@@ -1,4 +1,4 @@
-# Restaurante Vitória — Cardápio Digital
+# Restaurante Vitória • Cardápio Digital
 
 Site estático do Restaurante Vitória com cardápio digital, personalização de pratos, carrinho persistente e finalização de pedido pelo WhatsApp.
 
