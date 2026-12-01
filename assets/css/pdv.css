@@ -124,3 +124,22 @@
 @media (prefers-reduced-motion: reduce) {
   .pdv-sidebar, .pdv-nav__item { transition: none; }
 }
+.pdv-shell[hidden], .pdv-auth[hidden] { display: none !important; }
+.pdv-auth { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at top, rgba(214,165,42,.08), transparent 55%), #10100e; }
+.pdv-auth__card { width: min(100%, 460px); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)); border: 1px solid var(--line-soft); border-radius: 24px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.pdv-auth__brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.pdv-auth__brand img { width: 56px; height: 56px; }
+.pdv-auth__brand strong { display: block; font-size: .8rem; letter-spacing: .12em; }
+.pdv-auth__brand small { display: block; color: var(--gold); font-size: .66rem; font-weight: 700; letter-spacing: .08em; margin-top: 2px; }
+.pdv-auth h1 { margin: 0 0 8px; font-family: "Playfair Display", Georgia, serif; font-size: 2rem; line-height: 1.15; }
+.pdv-auth p { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+.pdv-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.pdv-field label { font-size: .78rem; font-weight: 700; color: #ddd7cb; }
+.pdv-field input, .pdv-field select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line-soft); background: rgba(0,0,0,.2); color: var(--white); font: inherit; }
+.pdv-field input:focus { outline: 2px solid rgba(214,165,42,.45); border-color: rgba(214,165,42,.45); }
+.pdv-auth__error { min-height: 20px; margin: 4px 0 12px; color: #ff9b9b; font-size: .8rem; font-weight: 600; }
+.pdv-auth__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.pdv-auth__actions .btn { flex: 1; }
+.pdv-auth__note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(214,165,42,.08); border: 1px solid rgba(214,165,42,.14); color: #efe0b6; font-size: .76rem; line-height: 1.5; }
+.pdv-user { color: var(--muted); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) { .pdv-auth__card { padding: 22px; } .pdv-user { width: 100%; } }

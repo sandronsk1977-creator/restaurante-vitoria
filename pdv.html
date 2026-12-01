@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
-  <link rel="stylesheet" href="assets/css/pdv.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/pdv.css?v=2">
   <script defer src="assets/js/products.js?v=6"></script>
   <script defer src="assets/js/pdv/storage.js?v=2"></script>
-  <script defer src="assets/js/pdv/app.js?v=2"></script>
+  <script defer src="assets/js/pdv/app.js?v=3"></script>
 </head>
 <body class="pdv-body">
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,9 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
   </svg>
 
-  <div class="pdv-shell">
+  <div id="pdv-auth" class="pdv-auth" aria-live="polite"></div>
+
+  <div class="pdv-shell" id="pdv-shell" hidden>
     <aside class="pdv-sidebar" id="pdv-sidebar" aria-label="Menu do painel">
       <div class="pdv-sidebar__brand">
         <a href="index.html" class="pdv-brand" title="Voltar ao cardápio">
@@ -83,8 +85,10 @@
           </div>
         </div>
         <div class="pdv-topbar__right">
+          <div class="pdv-user" id="pdv-user"></div>
           <div class="pdv-clock" id="pdv-clock" aria-live="polite"></div>
           <button class="btn btn--outline btn--sm" id="pdv-refresh" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> Atualizar</button>
+          <button class="btn btn--ghost btn--sm" id="pdv-logout" type="button">Sair</button>
         </div>
       </header>
 

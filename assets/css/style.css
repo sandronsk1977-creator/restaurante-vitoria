@@ -196,6 +196,8 @@ button:disabled { cursor: not-allowed; }
 .topbar__nav a.is-active::after { opacity: 1; transform: scaleX(1); }
 .topbar__nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .topbar__nav a.is-active { color: var(--gold-light); }
+.topbar__nav a.topbar__pdv-link { color: var(--gold-light); border: 1px solid rgba(214,165,42,.35); background: rgba(214,165,42,.06); }
+.topbar__nav a.topbar__pdv-link:hover, .topbar__nav a.topbar__pdv-link:focus-visible { background: rgba(214,165,42,.14); border-color: rgba(214,165,42,.55); }
 .topbar__actions { display: flex; align-items: center; gap: 10px; }
 .nav-toggle { display: none; }
 .nav-toggle .icon { transition: transform 0.3s ease; }

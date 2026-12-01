@@ -74,7 +74,20 @@
     ],
   };
 
+  const SESSION_KEY = "rv-pdv-session-v1";
   const els = {};
+
+  async function sha256(text) {
+    const data = new TextEncoder().encode(String(text));
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function getSession() {
+    try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (_) { return null; }
+  }
+  function setSession(session) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); }
+  function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
 
   function money(value) {
     return (RV.money ? RV.money(value) : Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
@@ -259,24 +272,112 @@
     return VIEWS[key] ? key : "dashboard";
   }
 
+  function getAdminUsers() {
+    return Storage.users.all().filter((u) => u && u.active !== false);
+  }
+
+  function showShell(session) {
+    els.auth.hidden = true;
+    els.shell.hidden = false;
+    els.userLabel.textContent = session && session.name ? session.name : "Atendente";
+    updateClock();
+    if (!els.clockTimer) els.clockTimer = setInterval(updateClock, 30000);
+    renderView(currentView());
+  }
+
+  function showAuth() {
+    els.shell.hidden = true;
+    els.auth.hidden = false;
+    clearSession();
+    const users = getAdminUsers();
+    renderAuth(users.length === 0);
+  }
+
+  function renderAuth(isSetup) {
+    els.auth.innerHTML = `
+      <div class="pdv-auth__card">
+        <div class="pdv-auth__brand">
+          <img src="assets/images/logo.png" alt="Logotipo do Restaurante Vitória" width="56" height="56">
+          <span><strong>RESTAURANTE VITÓRIA</strong><small>Acesso ao Painel PDV</small></span>
+        </div>
+        <h1>${isSetup ? "Criar acesso inicial" : "Acessar PDV"}</h1>
+        <p>${isSetup
+          ? "Nenhum usuário local foi encontrado neste dispositivo. Crie o primeiro acesso para proteger o painel."
+          : "Entre com seu usuário e senha para acessar o painel administrativo."}</p>
+        <form id="pdv-auth-form" novalidate>
+          <div class="pdv-field">
+            <label for="pdv-auth-name">${isSetup ? "Nome do responsável" : "Usuário"}</label>
+            <input id="pdv-auth-name" name="name" autocomplete="username" required maxlength="80" placeholder="${isSetup ? "Ex.: Administrador" : "Seu nome de usuário"}">
+          </div>
+          <div class="pdv-field">
+            <label for="pdv-auth-pass">${isSetup ? "Criar senha" : "Senha"}</label>
+            <input id="pdv-auth-pass" name="pass" type="password" autocomplete="${isSetup ? "new-password" : "current-password"}" required minlength="4" placeholder="Mínimo 4 caracteres">
+          </div>
+          ${isSetup ? `<div class="pdv-field"><label for="pdv-auth-pass2">Confirmar senha</label><input id="pdv-auth-pass2" name="pass2" type="password" autocomplete="new-password" required minlength="4" placeholder="Repita a senha"></div>` : ""}
+          <div class="pdv-auth__error" id="pdv-auth-error"></div>
+          <div class="pdv-auth__actions">
+            <a class="btn btn--ghost" href="index.html">Voltar ao site</a>
+            <button class="btn btn--gold" type="submit">${isSetup ? "Criar acesso" : "Entrar"}</button>
+          </div>
+        </form>
+        <div class="pdv-auth__note">Modo local-only (Opção A): autenticação válida apenas neste navegador/dispositivo. Senha armazenada com hash SHA-256, não em texto puro.</div>
+      </div>`;
+
+    const form = document.getElementById("pdv-auth-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("pdv-auth-error");
+      err.textContent = "";
+      const name = form.name.value.trim();
+      const pass = form.pass.value;
+      if (name.length < 2) { err.textContent = "Informe um nome de usuário válido."; return; }
+      if (pass.length < 4) { err.textContent = "A senha deve ter pelo menos 4 caracteres."; return; }
+
+      try {
+        if (isSetup) {
+          const pass2 = form.pass2.value;
+          if (pass !== pass2) { err.textContent = "As senhas não conferem."; return; }
+          const passwordHash = await sha256(pass);
+          const user = Storage.users.insert({ name, role: "Administrador", active: true, passwordHash });
+          setSession({ id: user.id, name: user.name, role: user.role });
+          showShell({ name: user.name, role: user.role });
+        } else {
+          const passwordHash = await sha256(pass);
+          const user = getAdminUsers().find((u) => u.name.toLowerCase() === name.toLowerCase() && u.passwordHash === passwordHash);
+          if (!user) { err.textContent = "Usuário ou senha inválidos."; return; }
+          setSession({ id: user.id, name: user.name, role: user.role });
+          showShell({ name: user.name, role: user.role });
+        }
+      } catch (_) {
+        err.textContent = "Não foi possível autenticar neste navegador.";
+      }
+    });
+  }
+
   function bind() {
+    els.auth = document.getElementById("pdv-auth");
+    els.shell = document.getElementById("pdv-shell");
     els.sidebar = document.getElementById("pdv-sidebar");
     els.overlay = document.getElementById("pdv-overlay");
     els.content = document.getElementById("pdv-content");
     els.title = document.getElementById("pdv-view-title");
     els.clock = document.getElementById("pdv-clock");
+    els.userLabel = document.getElementById("pdv-user");
     els.navItems = Array.from(document.querySelectorAll(".pdv-nav__item"));
 
     document.getElementById("pdv-menu-btn").addEventListener("click", openSidebar);
     document.getElementById("pdv-sidebar-close").addEventListener("click", closeSidebar);
     els.overlay.addEventListener("click", closeSidebar);
     document.getElementById("pdv-refresh").addEventListener("click", () => renderView(currentView()));
+    document.getElementById("pdv-logout").addEventListener("click", showAuth);
 
     els.navItems.forEach((btn) => {
       btn.addEventListener("click", () => renderView(btn.dataset.view));
     });
 
-    window.addEventListener("hashchange", () => renderView(currentView()));
+    window.addEventListener("hashchange", () => {
+      if (!els.shell.hidden) renderView(currentView());
+    });
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeSidebar();
     });
@@ -285,9 +386,13 @@
   function init() {
     Storage.ensure();
     bind();
-    updateClock();
-    setInterval(updateClock, 30000);
-    renderView(currentView());
+    const session = getSession();
+    const users = getAdminUsers();
+    if (session && users.some((u) => u.id === session.id)) {
+      showShell(session);
+    } else {
+      showAuth();
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

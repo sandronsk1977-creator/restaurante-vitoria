@@ -1,19 +1,19 @@
 /* Service worker simples: cache dos arquivos estáticos para navegação offline. */
-const CACHE = "rv-vitoria-v10";
+const CACHE = "rv-vitoria-v11";
 const CORE = [
   "./",
   "./index.html",
   "./pdv.html",
   "./manifest.webmanifest",
   "./favicon.png",
-  "./assets/css/style.css?v=7",
-  "./assets/css/pdv.css?v=1",
+  "./assets/css/style.css?v=8",
+  "./assets/css/pdv.css?v=2",
   "./assets/js/products.js?v=6",
   "./assets/js/cart.js?v=4",
   "./assets/js/checkout.js?v=4",
   "./assets/js/main.js?v=5",
   "./assets/js/pdv/storage.js?v=2",
-  "./assets/js/pdv/app.js?v=2",
+  "./assets/js/pdv/app.js?v=3",
   "./assets/images/logo.png",
   "./assets/images/hero.webp"
 ];
