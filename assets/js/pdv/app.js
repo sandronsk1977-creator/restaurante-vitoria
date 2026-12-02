@@ -762,7 +762,15 @@
   function openSidebar() { els.sidebar.classList.add("is-open"); els.overlay.hidden = false; document.body.classList.add("no-scroll"); }
   function closeSidebar() { els.sidebar.classList.remove("is-open"); els.overlay.hidden = true; document.body.classList.remove("no-scroll"); }
   function updateClock() { const now = new Date(); els.clock.textContent = now.toLocaleString("pt-BR", { weekday:"short", day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" }); }
-  function currentView() { const key = (location.hash || "#dashboard").replace("#",""); return VIEWS[key] ? key : "dashboard"; }
+  function currentView() {
+    const key = (location.hash || "").replace("#", "");
+    if (!key || !VIEWS[key]) return isAdmin() ? "dashboard" : "orders";
+    if (!isAdmin() && ADMIN_ONLY_VIEWS.has(key)) {
+      accessNotice = "Acesso restrito ao administrador.";
+      return "orders";
+    }
+    return key;
+  }
 
   async function showShell() {
     els.auth.hidden = true; els.shell.hidden = false;
