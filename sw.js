@@ -1,5 +1,5 @@
 /* Service worker simples: cache dos arquivos estáticos para navegação offline. */
-const CACHE = "rv-vitoria-v13";
+const CACHE = "rv-vitoria-v14";
 const CORE = [
   "./",
   "./index.html",
@@ -11,13 +11,13 @@ const CORE = [
   "./assets/vendor/supabase/supabase.js",
   "./assets/js/products.js?v=6",
   "./assets/js/supabase-config.js?v=1",
-  "./assets/js/supabase-client.js?v=2",
+  "./assets/js/supabase-client.js?v=3",
   "./assets/js/account.js?v=2",
   "./assets/js/cart.js?v=5",
   "./assets/js/checkout.js?v=7",
   "./assets/js/main.js?v=6",
   "./assets/js/pdv/storage.js?v=2",
-  "./assets/js/pdv/app.js?v=5",
+  "./assets/js/pdv/app.js?v=6",
   "./assets/images/logo.png",
   "./assets/images/hero.webp"
 ];

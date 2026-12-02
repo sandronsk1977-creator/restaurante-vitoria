@@ -22,6 +22,10 @@
     settings: { title: "Configurações", icon: "i-settings", stage: 6 },
   };
 
+  // Visões administrativas: nunca liberadas para staff.
+  // A restrição real também é aplicada no Supabase (RLS/RPC); isto é apenas a camada de UX.
+  const ADMIN_ONLY_VIEWS = new Set(["dashboard", "products", "categories", "reports", "settings"]);
+
   const PLANNED = {
     tabs: ["Abertura/fechamento de comanda por mesa.", "Inclusão de itens, subtotal e pagamento.", "Listagem de comandas abertas e impressão de fechamento."],
     products: ["Cadastro, edição, ativação/inativação e destaque.", "Alteração de preços, descrição, imagem e categoria.", "Preservação do catálogo atual como base inicial."],
@@ -47,6 +51,7 @@
   let cashMovements = [];
   let cashLoading = false;
   let cashMessage = "";
+  let accessNotice = "";
 
   const pos = {
     category: "todos", search: "", cart: [],
@@ -650,13 +655,17 @@
           <label class="pdv-field pdv-field--grow"><span>Descrição</span><input id="cash-move-desc" placeholder="Opcional"></label>
         </div>
         <button class="btn btn--outline btn--sm" id="cash-add-movement" type="button">LANÇAR MOVIMENTO</button>
+        ${isAdmin() ? `
         <div class="pdv-detail__block" style="margin-top:20px;"><span class="pdv-muted">Fechamento</span>
           <div class="pdv-form-grid">
             <label class="pdv-field"><span>Valor informado na gaveta (R$)</span><input id="cash-closing" inputmode="decimal" placeholder="0,00"></label>
             <label class="pdv-field pdv-field--grow"><span>Observações</span><input id="cash-close-notes" placeholder="Opcional"></label>
           </div>
           <button class="btn btn--gold btn--sm" id="cash-close" type="button">FECHAR CAIXA</button>
-        </div>
+        </div>` : `
+        <div class="pdv-detail__block" style="margin-top:20px;"><span class="pdv-muted">Fechamento</span>
+          <p class="pdv-muted">O fechamento do caixa é exclusivo do administrador.</p>
+        </div>`}
       </div></section>`;
   }
 
@@ -724,7 +733,11 @@
   function renderCurrent() { renderView(currentView()); }
 
   function renderView(viewKey) {
-    const view = VIEWS[viewKey] ? viewKey : "dashboard";
+    let view = VIEWS[viewKey] ? viewKey : "orders";
+    if (!isAdmin() && ADMIN_ONLY_VIEWS.has(view)) {
+      accessNotice = "Acesso restrito ao administrador.";
+      view = "orders";
+    }
     const meta = VIEWS[view];
     els.title.textContent = meta.title;
     document.title = `${meta.title} — Painel PDV | Restaurante Vitória`;
@@ -735,6 +748,11 @@
     else if (view === "orders") { els.content.innerHTML = renderOrders(); bindOrdersEvents(); }
     else if (view === "cash") { els.content.innerHTML = renderCash(); bindCashEvents(); }
     else els.content.innerHTML = renderPlaceholder(view);
+
+    if (accessNotice) {
+      els.content.insertAdjacentHTML("afterbegin", `<div class="pdv-inline-msg is-error">${escapeHtml(accessNotice)}</div>`);
+      accessNotice = "";
+    }
 
     location.hash = view;
     closeSidebar();
@@ -748,6 +766,10 @@
   async function showShell() {
     els.auth.hidden = true; els.shell.hidden = false;
     els.userLabel.textContent = currentProfile?.name || currentUser?.email || "Staff";
+    els.navItems.forEach((btn) => {
+      const adminOnly = ADMIN_ONLY_VIEWS.has(btn.dataset.view);
+      btn.style.display = (!isAdmin() && adminOnly) ? "none" : "";
+    });
     updateClock();
     if (!els.clockTimer) els.clockTimer = setInterval(updateClock, 30000);
     subscribeOrders();

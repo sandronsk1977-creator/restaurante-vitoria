@@ -10,7 +10,12 @@
     return;
   }
 
-  const sb = window.supabase.createClient(RV.SUPABASE_URL, RV.SUPABASE_ANON_KEY);
+  // Sessões independentes: o PDV usa uma chave de storage própria.
+  // Assim, o logout do cliente no cardápio não encerra a sessão de admin/staff
+  // aberta no PDV no mesmo navegador/origem.
+  const isPdv = /\/pdv(\.html)?$/i.test(window.location.pathname);
+  const sbOptions = isPdv ? { auth: { storageKey: "rv-pdv-auth" } } : {};
+  const sb = window.supabase.createClient(RV.SUPABASE_URL, RV.SUPABASE_ANON_KEY, sbOptions);
   RV.sb = sb;
 
   RV.sbAuth = {
