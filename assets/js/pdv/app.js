@@ -755,7 +755,7 @@
       accessNotice = "";
     }
 
-    location.hash = view;
+    history.replaceState(null, "", "#" + view);
     closeSidebar();
   }
 
