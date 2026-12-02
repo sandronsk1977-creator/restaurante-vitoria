@@ -808,3 +808,31 @@ button:disabled { cursor: not-allowed; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Conta / Meus pedidos */
+.topbar__nav a.topbar__account-link { color: var(--white); border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); }
+.topbar__nav a.topbar__account-link:hover { border-color: rgba(214,165,42,.35); color: var(--gold-light); }
+.account-tabs { display:flex; gap:8px; padding:0 24px; margin-bottom:8px; }
+.account-tab { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--line-soft); background:transparent; color:var(--muted); font:inherit; font-weight:700; cursor:pointer; }
+.account-tab.is-active { color:#171208; background:linear-gradient(135deg,var(--gold-light),var(--gold)); border-color:transparent; }
+.form-error { color:#ff9b9b; font-size:.84rem; font-weight:600; margin:0; }
+.form-info { color:#d6c48f; font-size:.84rem; font-weight:600; margin:0; }
+.account-user { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--line-soft); }
+.account-user strong { display:block; font-size:.95rem; }
+.account-user small { display:block; color:var(--muted); font-size:.78rem; margin-top:2px; }
+.account-orders { padding:16px 24px; display:flex; flex-direction:column; gap:12px; max-height:min(60vh,560px); overflow:auto; }
+.account-order { padding:14px; border:1px solid var(--line-soft); border-radius:14px; background:rgba(255,255,255,.02); }
+.account-order__head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.account-order__head strong { display:block; font-size:.9rem; }
+.account-order__head small { display:block; color:var(--muted); font-size:.74rem; margin-top:2px; }
+.account-order__meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-bottom:8px; }
+.account-order__items { display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:#ddd7cb; }
+.account-order__items > div { display:flex; justify-content:space-between; gap:10px; }
+.pdv-badge { display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; font-size:.66rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border:1px solid var(--line-soft); color:var(--muted); white-space:nowrap; }
+.pdv-badge.is-wait { color:#ffdca0; background:rgba(214,165,42,.12); border-color:rgba(214,165,42,.2); }
+.pdv-badge.is-prep { color:#fff0c9; background:rgba(214,165,42,.18); border-color:rgba(214,165,42,.3); }
+.pdv-badge.is-done { color:#171208; background:var(--gold); border-color:transparent; }
+.pdv-badge.is-cancel { color:#ffb3b3; background:rgba(255,80,80,.1); border-color:rgba(255,80,80,.2); }
+.pdv-empty { padding:24px 16px; text-align:center; color:var(--muted); border:1px dashed var(--line-soft); border-radius:14px; background:rgba(0,0,0,.12); }
+.pdv-empty strong { display:block; color:var(--white); margin-bottom:6px; font-size:.92rem; }
+.pdv-empty p { margin:0; font-size:.8rem; line-height:1.5; }

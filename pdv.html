@@ -4,16 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10100E">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://lluboykjdqpfisxowhbi.supabase.co wss://lluboykjdqpfisxowhbi.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Painel PDV — Restaurante Vitória</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <link rel="stylesheet" href="assets/css/pdv.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <link rel="stylesheet" href="assets/css/pdv.css?v=4">
+  <script defer src="assets/vendor/supabase/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
   <script defer src="assets/js/products.js?v=6"></script>
+  <script defer src="assets/js/supabase-config.js?v=1"></script>
+  <script defer src="assets/js/supabase-client.js?v=2"></script>
   <script defer src="assets/js/pdv/storage.js?v=2"></script>
-  <script defer src="assets/js/pdv/app.js?v=3"></script>
+  <script defer src="assets/js/pdv/app.js?v=5"></script>
 </head>
 <body class="pdv-body">
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +39,15 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2h12l2 20H4L6 2Z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.5A8.5 8.5 0 0 1 7.7 19L4 20l1-3.7A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9.2 8.8c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2.1.4 0 .5l-.3.4c-.1.1-.2.3 0 .5.3.5.8 1 1.3 1.3.2.2.4.1.5 0l.4-.3c.1-.1.3-.1.5 0l1.7.7c.4.1.4.3.4.5v.5c0 .2 0 .4-.4.6-.4.3-1.2.5-2 .3-1.7-.4-3.8-2.4-4.2-4.2-.2-.8 0-1.6.3-2Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 3.2 6.2 2 2 0 0 1 5.2 4h3a2 2 0 0 1 2 1.7c.1.9.4 1.7.7 2.5a2 2 0 0 1-.5 2.1L9.1 11a16 16 0 0 0 3.9 3.9l.7-1.3a2 2 0 0 1 2.1-.5c.8.3 1.6.6 2.5.7A2 2 0 0 1 22 16.9Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   </svg>
 
   <div id="pdv-auth" class="pdv-auth" aria-live="polite"></div>
@@ -46,7 +59,7 @@
           <img src="assets/images/logo.png" alt="Logotipo do Restaurante Vitória" width="44" height="44">
           <span>
             <strong>RESTAURANTE VITÓRIA</strong>
-            <small>Painel PDV • Local-only</small>
+            <small>Painel PDV</small>
           </span>
         </a>
         <button class="icon-btn pdv-sidebar__close" id="pdv-sidebar-close" type="button" aria-label="Fechar menu">
@@ -68,7 +81,7 @@
       </nav>
 
       <div class="pdv-sidebar__foot">
-        <p class="pdv-mode"><svg class="icon"><use href="#i-alert"></use></svg> Modo local-only: dados salvos apenas neste navegador/dispositivo.</p>
+        <p class="pdv-mode"><svg class="icon"><use href="#i-alert"></use></svg> Ambiente conectado ao Supabase. Acesso restrito a staff/admin ativos.</p>
         <a href="index.html" class="btn btn--outline btn--sm btn--block"><svg class="icon"><use href="#i-back"></use></svg> Voltar ao cardápio</a>
       </div>
     </aside>

@@ -1,19 +1,23 @@
 /* Service worker simples: cache dos arquivos estáticos para navegação offline. */
-const CACHE = "rv-vitoria-v11";
+const CACHE = "rv-vitoria-v13";
 const CORE = [
   "./",
   "./index.html",
   "./pdv.html",
   "./manifest.webmanifest",
   "./favicon.png",
-  "./assets/css/style.css?v=8",
-  "./assets/css/pdv.css?v=2",
+  "./assets/css/style.css?v=10",
+  "./assets/css/pdv.css?v=4",
+  "./assets/vendor/supabase/supabase.js",
   "./assets/js/products.js?v=6",
-  "./assets/js/cart.js?v=4",
-  "./assets/js/checkout.js?v=4",
-  "./assets/js/main.js?v=5",
+  "./assets/js/supabase-config.js?v=1",
+  "./assets/js/supabase-client.js?v=2",
+  "./assets/js/account.js?v=2",
+  "./assets/js/cart.js?v=5",
+  "./assets/js/checkout.js?v=7",
+  "./assets/js/main.js?v=6",
   "./assets/js/pdv/storage.js?v=2",
-  "./assets/js/pdv/app.js?v=3",
+  "./assets/js/pdv/app.js?v=5",
   "./assets/images/logo.png",
   "./assets/images/hero.webp"
 ];

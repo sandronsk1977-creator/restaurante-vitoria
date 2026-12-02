@@ -1,0 +1,7 @@
+# Configuração do GitHub Pages (Jekyll)
+# Evita publicar banco de dados, backups e arquivos internos no site.
+exclude:
+  - backups
+  - supabase
+  - README.md
+  - "*.tgz"

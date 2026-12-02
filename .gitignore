@@ -1,0 +1,21 @@
+# Backups locais (schema/seed/arquivos) — nunca versionar
+backups/
+
+# Segredos locais (nunca versionar)
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependências e artefatos locais
+node_modules/
+__pycache__/
+*.pyc
+*.tgz
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
