@@ -232,7 +232,7 @@ create table if not exists public.orders (
   created_by uuid references auth.users(id) on delete set null, -- atendente/admin no PDV
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  constraint orders_total_check check (total = greatest(0, subtotal - discount + surcharge))
+  constraint orders_total_consistency_check check (total = greatest(0, subtotal - discount + surcharge))
 );
 
 create index if not exists idx_orders_user on public.orders(user_id);
@@ -2167,6 +2167,7 @@ grant execute on function public.close_cash_register(uuid, numeric, text) to aut
 grant execute on function public.add_cash_movement(uuid, public.cash_movement_type, numeric, text, text) to authenticated;
 grant execute on function public.update_order_status(uuid, public.order_status) to authenticated;
 grant execute on function public.confirm_order_payment(uuid, uuid) to authenticated;
+grant execute on function public.create_staff_order(text,text,public.service_type,text,text,jsonb,jsonb,numeric,numeric,jsonb,uuid) to authenticated;
 
 -- Bootstrap do primeiro admin: somente postgres/service_role (execução via SQL Editor/ambiente controlado)
 grant execute on function public.bootstrap_first_admin(text, uuid) to postgres, service_role;

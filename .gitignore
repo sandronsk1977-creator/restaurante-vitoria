@@ -1,6 +1,9 @@
 # Backups locais (schema/seed/arquivos) — nunca versionar
 backups/
 
+# Helper local gerado para o SQL Editor (fonte: schema.sql + seed.sql)
+supabase/aplicar_no_sql_editor.sql
+
 # Segredos locais (nunca versionar)
 .env
 .env.*
