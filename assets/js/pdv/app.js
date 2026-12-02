@@ -52,6 +52,7 @@
   let cashLoading = false;
   let cashMessage = "";
   let accessNotice = "";
+  let skipSignOutNotice = false;
 
   const pos = {
     category: "todos", search: "", cart: [],
@@ -809,9 +810,10 @@
         currentProfile = await getProfile(currentUser);
         const allowed = ["admin", "staff"].includes(currentProfile?.role) && currentProfile?.active !== false;
         if (!allowed) {
+          skipSignOutNotice = true;
           await sb().auth.signOut();
           currentUser = null; currentProfile = null;
-          err.textContent = "Esta conta não tem permissão de staff/administrador ativo.";
+          showAuth("Esta conta não tem permissão de staff/administrador ativo.");
           return;
         }
         showShell();
@@ -845,6 +847,7 @@
       sb().auth.onAuthStateChange((event) => {
         if (event === "SIGNED_OUT") {
           currentUser = null; currentProfile = null;
+          if (skipSignOutNotice) { skipSignOutNotice = false; return; }
           showAuth("Sessão encerrada. Entre novamente.");
         }
       });
@@ -860,8 +863,11 @@
       currentProfile = await getProfile(currentUser);
       const allowed = ["admin", "staff"].includes(currentProfile?.role) && currentProfile?.active !== false;
       if (allowed) { showShell(); return; }
+      skipSignOutNotice = true;
       await sb().auth.signOut();
       currentUser = null; currentProfile = null;
+      showAuth("Esta conta não tem permissão de staff/administrador ativo.");
+      return;
     }
     showAuth();
   }
